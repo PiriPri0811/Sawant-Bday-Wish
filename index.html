@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वाढदिवसाच्या हार्दिक शुभेच्छा सावंत!</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* A slightly sweeter, widely available font stack */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Poppins', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fce4ec;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            text-align: center;
+            transition: opacity 0.5s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            margin: auto;
+            /* Ensure content sits above the fixed slideshow in the surprise page */
+            z-index: 10; 
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        .content-box {
+            width: 90%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+        }
+
+        /* --- Section 1 Styles (Recap) --- */
+        #recap-page h1 {
+            color: #e91e63;
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .intro-text {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 100%;
+            border: 5px solid #ff99c8;
+            margin-bottom: 20px;
+        }
+
+        .personal-message {
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            background-color: #ff99c8;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .cta-button:hover {
+            background-color: #e91e63;
+            transform: translateY(-2px);
+        }
+
+        /* ========================================
+        --- Section 2 Styles (Surprise) --- 
+        ========================================
+        */
+
+        #surprise-page {
+            /* Remove the background color here to let the full-screen slideshow show through */
+            background-color: transparent; 
+            color: #fff; /* White text for better contrast over photo */
+            /* Ensure this page can contain its content above the fixed slideshow */
+            position: relative; 
+            z-index: 10; 
+        }
+        
+        #surprise-page .content-box {
+            /* Make the content box highly transparent or dark for text readability over the image */
+            background: rgba(0, 0, 0, 0.6); 
+            box-shadow: 0 0 20px rgba(255, 0, 100, 0.5);
+            color: white; /* Content text is white */
+        }
+
+        .cake {
+            font-size: 8em;
+            line-height: 0.8;
+            color: #ffed86; /* Gold/Yellow */
+            text-shadow: 0 0 5px #ff6b81;
+            margin: 30px 0;
+        }
+
+        .happy-bday-message {
+            font-family: 'Dancing Script', cursive; 
+            font-size: 2.8em;
+            color: #ffed86; /* Yellow/Gold text */
+            text-shadow: 1px 1px 2px #000;
+            margin-top: 20px;
+            font-weight: 700;
+            line-height: 1.2; 
+        }
+
+        .i-love-you-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4em;
+            color: #ff3366;
+            font-weight: 700;
+            margin-top: 30px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        /* ========================================
+        --- FULL-SCREEN Slideshow Styles --- 
+        ========================================
+        */
+        #slideshow-container {
+            /* Full screen, fixed position, and low z-index to be the background */
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+            z-index: 1; /* Pushes it behind the main content-box */
+            margin: 0;
+        }
+
+        #slide-image {
+            width: 100%;
+            height: 100%;
+            /* This is the key: object-fit: cover ensures the image fills the screen without stretching */
+            object-fit: cover; 
+            transition: opacity 1s ease-in-out; /* Slower transition for a smoother background fade */
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        /* Hiding the quote overlay since the entire page is the message now */
+        #slide-quote {
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="recap-page" class="page active">
+        <div class="content-box">
+            <h1>वाढदिवसाच्या हार्दिक शुभेच्छा सावंत!❤️🧿</h1>
+            <p class="intro-text">You’re FUCKINGGGGG 20 now! Let’s talk about how amazing you are, heheee… 😄</p>
+            
+            <img src="C:\Desktop\PRIII STUDYY\SAWANT BDAY\INDEX IMAGE.jpg" alt="A photo of my amazing boyfriend" class="profile-photo">
+            
+            <p class="personal-message">
+                ITS BEEN 20 FUCKING YEARS IN THIS WORLD AND I'M SENTIMENTAL BECAUSE I KNOW JUST FOR ABOUT 1.5 OR 2 YEARS—IN THAT 6 MONTHS OF CRUSH PERIOD AND YOU, MY OFFICIAL BOYFRIEND WHO IS GOING TO BE MY PERMANENT HUSBAND (NAVRA)—YOU HAVE BEEN STUCK. SORRYYY!!! 💖
+            </p>
+
+            <button id="surprise-button" class="cta-button">
+                Ready for your birthday MESSAGE
+            </button>
+        </div>
+    </div>
+
+    <div id="slideshow-container">
+        <img id="slide-image" src="" alt="Motivational Slide Photo">
+        <div id="slide-quote"></div>
+    </div>
+
+    <div id="surprise-page" class="page">
+        <div class="content-box">
+            <pre class="cake">🎂🎂🎂</pre>
+            
+            <h2 class="happy-bday-message">
+                वाढदिवसाच्या हार्दिक शुभेच्छा सावंत!❤️🧿EVERY MOMENT WITH YOU IS A GIFT FOR MEE!!
+            </h2>
+            
+            <p style="font-size: 1.2em; line-height: 1.6; margin-top: 30px;">
+                I WANNA LET YOU KNOW I'M SORRY I'M NOT ABLE TO DO ANYTHING ON YOUR BDAY. I'M REALLY SORRY, BUT I PROMISE YOUR 25TH BDAY WILL BE SOMETHING YOU WILL ALWAYS REMEMBER. AND TILL THEN, I HAVE ALL MY FAITH THAT YOU WILL HAVE CROSSED HALF WAY ON ALL YOUR DREAMS' PATHS. I TRUST YOU! EVEN WHEN YOU DON'T BELIEVE, IT'S ALWAYS A HARD PATH. AND IT'S A SAYING THAT THE VISION YOU DREAM OF DOING IS SOMEWHERE ALREADY THERE—THAT'S THE REASON YOU GET THAT VISION, DREAMS. SO IT'S JUST THAT YOU HAVE TO WORK HARD FOR THAT VISION. AND IT'S TOTALLY OKAY FOR NOT DOING ANYTHING. HAVING SELF-TIME IS ALSO OKAY. TOTALLY OKAY. YOU DON'T HAVE TO WORRY, BABU. YOU ALWAYS HAVE ME BESIDES YOU. DON'T WORRY, YOUR SAWANT ISN'T DUMB! SHE HAS THE CONFIDENCE TO COMPLETE ALL HER WANTS, NEEDS, AND LUXURY! SO EVEN IF YOU HAVE TO LEAVE IT IN THE MIDDLE, JUST TURN AROUND AND YOU WILL HAVE ME RIGHT BEHIND YOU ALWAYS. YOU DON'T HAVE TO WORRYYY! I LOVEEE YOUUUUUUUUUUUUU! I MISSSSSSSS YOUUUUUU!
+                here are some small lines for you to know 💫
+
+1.the best view comes after the hardest climb.<br>
+
+2.doubt kills more dreams than failure ever will.<br>
+
+3.start where you are, use what you have, do what you can.<br>
+
+4.your only limit is your mind — go chase it!<br>
+
+5.the future belongs to those who believe in their dreams.<br>
+
+6.hard work beats talent when talent doesn’t work hard.<br>
+
+7.success isn’t final, failure isn’t fatal — keep going.<br>
+
+8.be the reason someone smiles today.<br>
+
+9.stay persistent to get it, stay consistent to keep it.<br>
+
+10.do something today your future self will thank you for.<br>
+
+11.the time is always right to do what’s right.<br>
+
+12.love what you do — that’s how great work happens.<br>
+
+13.focus on being productive, not just busy.<br>
+
+14.believe you can, and you’re already halfway there.<br>
+
+15.your life is your message make it inspiring. 🌟<br>
+            </p>
+
+            <h3 class="i-love-you-message">I love you more than words can sayyyyy❤️</h3>
+        </div>
+    </div>
+
+    <script>
+        // --- Slideshow Content (15 Slides) ---
+        // ACTION REQUIRED: Replace 'slideX.jpg' with the actual filenames and quotes!
+        const slides = [
+            // The quotes are not displayed on the image but are required for the slideshow structure
+            { img: 'slide1.jpg', quote: 'The best view comes after the hardest climb.' },
+            { img: 'slide2.jpg', quote: 'Doubt kills more dreams than failure ever will.' },
+            { img: 'slide3.jpg', quote: 'Start where you are. Use what you have. Do what you can.' },
+            { img: 'slide4.jpg', quote: 'Your only limit is your mind. Go chase it!' },
+            { img: 'slide5.jpg', quote: 'The future belongs to those who believe in the beauty of their dreams.' },
+            { img: 'slide6.jpg', quote: 'Hard work beats talent when talent doesn’t work hard.' },
+            { img: 'slide7.jpg', quote: 'Success is not final, failure is not fatal: it is the courage to continue that counts.' },
+            { img: 'slide8.jpg', quote: 'Be the reason someone smiles today.' },
+            { img: 'slide9.jpg', quote: 'If you are persistent, you will get it. If you are consistent, you will keep it.' },
+            { img: 'slide10.jpg', quote: 'Do something today that your future self will thank you for.' },
+            { img: 'slide11.jpg', quote: 'The time is always right to do what is right.' },
+            { img: 'slide12.jpg', quote: 'The only way to do great work is to love what you do.' },
+            { img: 'slide13.jpg', quote: 'Focus on being productive instead of busy.' },
+            { img: 'slide14.jpg', quote: 'Believe you can and you’re halfway there.' },
+            { img: 'slide15.jpg', quote: 'Your life is your message to the world. Make sure it’s inspiring.' }
+            
+        ];
+
+        let currentSlideIndex = 0;
+        const slideImage = document.getElementById('slide-image');
+        const slideQuote = document.getElementById('slide-quote'); // Still need to reference it
+
+        function startSlideshow() {
+            const slide = slides[currentSlideIndex];
+            slideImage.style.opacity = 0; // Fade out effect
+            
+            setTimeout(() => {
+                slideImage.src = slide.img;
+                slideQuote.textContent = slide.quote;
+                slideImage.style.opacity = 1; // Fade in effect
+                currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+            }, 1000); // Wait for 1 second for the fade effect
+        }
+
+        // --- Page Transition and Fireworks Logic ---
+        document.getElementById('surprise-button').addEventListener('click', function() {
+            // 1. Hide the recap page and show the surprise page
+            document.getElementById('recap-page').classList.remove('active');
+            document.getElementById('surprise-page').classList.add('active');
+
+            // 2. Start the slideshow immediately
+            startSlideshow(); // Show the first slide
+            // Cycle through slides every 4000 milliseconds (4 seconds) for a gentler feel
+            setInterval(startSlideshow, 4000); 
+
+            // 3. Trigger the Fireworks Effect!
+            const firework = (originX) => {
+                confetti({
+                    particleCount: 80, 
+                    startVelocity: 40,
+                    spread: 90,
+                    angle: 270,
+                    origin: { x: originX, y: 0.8 },
+                    colors: ['#ff99c8', '#ff6b81', '#ffed86', '#ffffff'] 
+                });
+            };
+
+            const duration = 7 * 1000;
+            const animationEnd = Date.now() + duration;
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+                firework(Math.random()); 
+            }, 100); 
+        });
+    </script>
+
+</body>
+</html>
